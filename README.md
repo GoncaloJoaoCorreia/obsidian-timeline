@@ -1,6 +1,6 @@
 # obsidian-timeline
 
-Obsidian plugin that renders `:::timeline` blocks and `[timeline:YYYY-MM]` headings as an interactive timeline in preview — the same syntax and rendering as the [blog-about](https://github.com/goncalo-capmo/blog-about) site's custom `marked` extension.
+Obsidian plugin that renders `:::timeline` blocks and `[timeline:YYYY-MM]` headings as an interactive timeline in preview — the same syntax and rendering as the [blog](https://github.com/GoncaloJoaoCorreia/blog) site's custom `marked` extension.
 
 ## Usage
 
@@ -27,7 +27,7 @@ In Reading mode and Live Preview this becomes a ruler with one marker per event.
 ### Via BRAT (beta)
 
 1. Install the [BRAT](https://github.com/TfTHacker/obsidian-brat) plugin from Community plugins.
-2. Open BRAT settings → **Add beta plugin** → enter `goncalo-capmo/obsidian-timeline`.
+2. Open BRAT settings → **Add beta plugin** → enter `GoncaloJoaoCorreia/obsidian-timeline`.
 3. Enable **obsidian-timeline** in the BRAT list. BRAT keeps it up to date with new releases.
 
 ### Manual
