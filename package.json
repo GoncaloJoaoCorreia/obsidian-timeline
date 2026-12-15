@@ -1,6 +1,6 @@
 {
   "name": "obsidian-timeline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Renders :::timeline blocks with [timeline:YYYY-MM] headings as an interactive timeline in Obsidian preview, matching the blog-about site rendering.",
   "main": "main.js",
   "scripts": {
