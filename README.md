@@ -32,7 +32,7 @@ In Reading mode and Live Preview this becomes a ruler with one marker per event.
 
 ### Manual
 
-1. Download `main.js`, `styles.css` and `manifest.json` from this repository (raw files on `main`).
+1. Download `main.js`, `styles.css` and `manifest.json` from the latest [release](https://github.com/GoncaloJoaoCorreia/obsidian-timeline/releases) (BRAT installs from release assets).
 2. Copy them into `<vault>/.obsidian/plugins/obsidian-timeline/`.
 3. Enable the plugin in Settings → Community plugins.
 
@@ -47,7 +47,7 @@ npm run build    # production build
 
 To try it in a vault: symlink this repo into `<vault>/.obsidian/plugins/obsidian-timeline`, then reload plugins.
 
-Note: `main.js` is committed (not gitignored) because releases carry no assets and BRAT fetches it raw from `main`. CI verifies the committed build is up to date.
+Note: `main.js` is committed (not gitignored) because the release workflow attaches the committed files as release assets. CI verifies the committed build is up to date.
 
 ### Tests
 
@@ -55,7 +55,7 @@ Note: `main.js` is committed (not gitignored) because releases carry no assets a
 
 ## Releasing
 
-Releases are automated: pushing to `main` runs `.github/workflows/release.yml`, which reads the version from `manifest.json` and creates a git tag plus an empty GitHub release (no attached assets — BRAT fetches `main.js`, `styles.css` and `manifest.json` from the repo). To release:
+Releases are automated: pushing to `main` runs `.github/workflows/release.yml`, which reads the version from `manifest.json` and creates a git tag plus a GitHub release with `main.js`, `styles.css` and `manifest.json` attached as assets (current BRAT versions install beta plugins from release assets). To release:
 
 1. Bump `version` in `manifest.json` (SemVer).
 2. Add the version to `versions.json` and a `CHANGELOG.md` section.
