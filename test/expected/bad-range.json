@@ -1,0 +1,6 @@
+{
+  "fixture": "bad-range.md",
+  "error": "test/fixtures/bad-range.md: timeline \"range\" min must be less than max\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}

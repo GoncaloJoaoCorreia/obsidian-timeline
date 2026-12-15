@@ -1,0 +1,77 @@
+{
+  "fixture": "demo.md",
+  "error": null,
+  "timelineHtml": "<section class=\"timeline\" data-timeline aria-label=\"timeline\">\n<div class=\"timeline-bar\" data-tl-bar>\n<div class=\"tl-bar-inner\">\n<span class=\"tl-year\">1976</span>\n<span class=\"tl-current-meta\">\n<span class=\"tl-count\" data-tl-count-format=\"event {n} of {m}\">event 1 of 7</span>\n<span class=\"tl-current-title\">New directions in cryptography</span>\n</span>\n<span class=\"tl-nav\">\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-prev aria-label=\"previous event\" disabled>←</button>\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-next aria-label=\"next event\">→</button>\n</span>\n</div>\n</div>\n<div class=\"timeline-head\">\n<span class=\"tl-label\">timeline · 1976–2013</span>\n<span class=\"tl-total\">7 events</span>\n</div>\n<div class=\"timeline-ruler\">\n<div class=\"timeline-track\" style=\"--tl-years:38;--tl-tick-every:5\">\n<button type=\"button\" class=\"tl-marker is-active\" style=\"left:2.192982456140151%\" data-tl-goto=\"0\" aria-label=\"1976 — New directions in cryptography\" aria-current=\"true\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">1976</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:40.57017543859669%\" data-tl-goto=\"1\" aria-label=\"1991 — PGP goes public\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">1991</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:45.39473684210527%\" data-tl-goto=\"2\" aria-label=\"1993 — The Clipper chip\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">1993</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:52.85087719298226%\" data-tl-goto=\"3\" aria-label=\"1996 — A declaration of independence\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">1996</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:68.85964912280723%\" data-tl-goto=\"4\" aria-label=\"2002 — Total Information Awareness\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2002</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:86.18421052631578%\" data-tl-goto=\"5\" aria-label=\"2008 — A whitepaper\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2008</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:98.46491228070195%\" data-tl-goto=\"6\" aria-label=\"2013 — The curtain pulls back\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2013</span></button>\n</div>\n</div>\n</section>\n",
+  "events": [
+    {
+      "iso": "1976-11-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"1976-11-01\"><span class=\"tl-event-year\">1976</span><span class=\"tl-event-month\">November</span></time>",
+      "depth": 2,
+      "tlIndex": 0,
+      "headingClass": "tl-event-head is-active",
+      "year": 1976,
+      "title": "New directions in cryptography",
+      "headingInner": "New directions in cryptography"
+    },
+    {
+      "iso": "1991-06-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"1991-06-01\"><span class=\"tl-event-year\">1991</span><span class=\"tl-event-month\">June</span></time>",
+      "depth": 2,
+      "tlIndex": 1,
+      "headingClass": "tl-event-head",
+      "year": 1991,
+      "title": "PGP goes public",
+      "headingInner": "PGP goes public"
+    },
+    {
+      "iso": "1993-04-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"1993-04-01\"><span class=\"tl-event-year\">1993</span><span class=\"tl-event-month\">April</span></time>",
+      "depth": 2,
+      "tlIndex": 2,
+      "headingClass": "tl-event-head",
+      "year": 1993,
+      "title": "The Clipper chip",
+      "headingInner": "The Clipper chip"
+    },
+    {
+      "iso": "1996-02-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"1996-02-01\"><span class=\"tl-event-year\">1996</span><span class=\"tl-event-month\">February</span></time>",
+      "depth": 2,
+      "tlIndex": 3,
+      "headingClass": "tl-event-head",
+      "year": 1996,
+      "title": "A declaration of independence",
+      "headingInner": "A declaration of independence"
+    },
+    {
+      "iso": "2002-03-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2002-03-01\"><span class=\"tl-event-year\">2002</span><span class=\"tl-event-month\">March</span></time>",
+      "depth": 2,
+      "tlIndex": 4,
+      "headingClass": "tl-event-head",
+      "year": 2002,
+      "title": "Total Information Awareness",
+      "headingInner": "Total Information Awareness"
+    },
+    {
+      "iso": "2008-10-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2008-10-01\"><span class=\"tl-event-year\">2008</span><span class=\"tl-event-month\">October</span></time>",
+      "depth": 2,
+      "tlIndex": 5,
+      "headingClass": "tl-event-head",
+      "year": 2008,
+      "title": "A whitepaper",
+      "headingInner": "A whitepaper"
+    },
+    {
+      "iso": "2013-06-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2013-06-01\"><span class=\"tl-event-year\">2013</span><span class=\"tl-event-month\">June</span></time>",
+      "depth": 2,
+      "tlIndex": 6,
+      "headingClass": "tl-event-head",
+      "year": 2013,
+      "title": "The curtain pulls back",
+      "headingInner": "The curtain pulls back"
+    }
+  ]
+}

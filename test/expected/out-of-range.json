@@ -1,0 +1,6 @@
+{
+  "fixture": "out-of-range.md",
+  "error": "test/fixtures/out-of-range.md: timeline event \"Too late\" (2020-01-01) is outside range [1976, 2013]\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}

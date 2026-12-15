@@ -1,0 +1,6 @@
+{
+  "fixture": "bad-yaml.md",
+  "error": "test/fixtures/bad-yaml.md: timeline block has invalid YAML: Flow sequence in block collection must be sufficiently indented and end with a ] at line 1, column 19:\n\nrange: [1976, 2013\n                  ^\n\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}

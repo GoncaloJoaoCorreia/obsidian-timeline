@@ -1,0 +1,27 @@
+{
+  "fixture": "no-range.md",
+  "error": null,
+  "timelineHtml": "<section class=\"timeline\" data-timeline aria-label=\"timeline\">\n<div class=\"timeline-bar\" data-tl-bar>\n<div class=\"tl-bar-inner\">\n<span class=\"tl-year\">2000</span>\n<span class=\"tl-current-meta\">\n<span class=\"tl-count\" data-tl-count-format=\"event {n} of {m}\">event 1 of 2</span>\n<span class=\"tl-current-title\">Alpha</span>\n</span>\n<span class=\"tl-nav\">\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-prev aria-label=\"previous event\" disabled>←</button>\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-next aria-label=\"next event\">→</button>\n</span>\n</div>\n</div>\n<div class=\"timeline-head\">\n<span class=\"tl-label\">timeline · 2000–2006</span>\n<span class=\"tl-total\">2 events</span>\n</div>\n<div class=\"timeline-ruler\">\n<div class=\"timeline-track\" style=\"--tl-years:7;--tl-tick-every:1\">\n<button type=\"button\" class=\"tl-marker is-active\" style=\"left:0%\" data-tl-goto=\"0\" aria-label=\"2000 — Alpha\" aria-current=\"true\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2000</span></button>\n<button type=\"button\" class=\"tl-marker\" style=\"left:77.38095238095346%\" data-tl-goto=\"1\" aria-label=\"2005 — Beta\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2005</span></button>\n</div>\n</div>\n</section>\n",
+  "events": [
+    {
+      "iso": "2000-01-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2000-01-01\"><span class=\"tl-event-year\">2000</span></time>",
+      "depth": 2,
+      "tlIndex": 0,
+      "headingClass": "tl-event-head is-active",
+      "year": 2000,
+      "title": "Alpha",
+      "headingInner": "Alpha"
+    },
+    {
+      "iso": "2005-06-01",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2005-06-01\"><span class=\"tl-event-year\">2005</span><span class=\"tl-event-month\">June</span></time>",
+      "depth": 2,
+      "tlIndex": 1,
+      "headingClass": "tl-event-head",
+      "year": 2005,
+      "title": "Beta",
+      "headingInner": "Beta"
+    }
+  ]
+}

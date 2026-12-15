@@ -1,0 +1,26 @@
+{
+  "name": "obsidian-timeline",
+  "version": "0.1.0",
+  "description": "Renders :::timeline blocks with [timeline:YYYY-MM] headings as an interactive timeline in Obsidian preview, matching the blog-about site rendering.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "timeline"
+  ],
+  "author": "GoncaloJoaoCorreia",
+  "license": "Unlicense",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "^1.5.0",
+    "typescript": "^5.6.0",
+    "yaml": "^2.6.0"
+  }
+}

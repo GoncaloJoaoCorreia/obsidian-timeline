@@ -1,0 +1,17 @@
+{
+  "fixture": "single.md",
+  "error": null,
+  "timelineHtml": "<section class=\"timeline\" data-timeline aria-label=\"timeline\">\n<div class=\"timeline-bar\" data-tl-bar>\n<div class=\"tl-bar-inner\">\n<span class=\"tl-year\">2010</span>\n<span class=\"tl-current-meta\">\n<span class=\"tl-count\" data-tl-count-format=\"event {n} of {m}\">event 1 of 1</span>\n<span class=\"tl-current-title\">Only</span>\n</span>\n<span class=\"tl-nav\">\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-prev aria-label=\"previous event\" disabled>←</button>\n<button type=\"button\" class=\"tl-btn\" data-tl-bar-next aria-label=\"next event\">→</button>\n</span>\n</div>\n</div>\n<div class=\"timeline-head\">\n<span class=\"tl-label\">timeline · 2010–2011</span>\n<span class=\"tl-total\">1 events</span>\n</div>\n<div class=\"timeline-ruler\">\n<div class=\"timeline-track\" style=\"--tl-years:2;--tl-tick-every:1\">\n<button type=\"button\" class=\"tl-marker is-active\" style=\"left:10.251141552510035%\" data-tl-goto=\"0\" aria-label=\"2010 — Only\" aria-current=\"true\"><span class=\"tl-marker-dot\" aria-hidden=\"true\"></span><span class=\"tl-marker-label\" aria-hidden=\"true\">2010</span></button>\n</div>\n</div>\n</section>\n",
+  "events": [
+    {
+      "iso": "2010-03-15",
+      "dateHtml": "<time class=\"tl-date\" datetime=\"2010-03-15\"><span class=\"tl-event-year\">2010</span><span class=\"tl-event-month\">March</span></time>",
+      "depth": 2,
+      "tlIndex": 0,
+      "headingClass": "tl-event-head is-active",
+      "year": 2010,
+      "title": "Only",
+      "headingInner": "Only"
+    }
+  ]
+}

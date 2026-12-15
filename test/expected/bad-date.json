@@ -1,0 +1,6 @@
+{
+  "fixture": "bad-date.md",
+  "error": "test/fixtures/bad-date.md: timeline event date is out of range: \"1976-13\"\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}

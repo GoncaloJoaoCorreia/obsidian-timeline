@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-timeline",
+  "name": "Timeline",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Renders :::timeline blocks with [timeline:YYYY-MM] headings as an interactive timeline in preview, matching the blog-about site rendering.",
+  "author": "goncalo-capmo",
+  "authorUrl": "https://github.com/goncalo-capmo",
+  "isDesktopOnly": false
+}

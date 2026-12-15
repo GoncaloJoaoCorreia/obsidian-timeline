@@ -1,0 +1,6 @@
+{
+  "fixture": "no-events.md",
+  "error": "test/fixtures/no-events.md: :::timeline block found but no headings are marked with [timeline:YYYY-MM]\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}

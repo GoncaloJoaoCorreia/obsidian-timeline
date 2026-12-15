@@ -1,0 +1,6 @@
+{
+  "fixture": "malformed-date.md",
+  "error": "test/fixtures/malformed-date.md: timeline event date must be YYYY, YYYY-MM or YYYY-MM-DD, got \"19-11\"\nPlease report this to https://github.com/markedjs/marked.",
+  "timelineHtml": null,
+  "events": []
+}
