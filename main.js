@@ -245,48 +245,94 @@ var TimelinePostProcessor = class {
   constructor() {
     this.roots = /* @__PURE__ */ new WeakMap();
     this.widgetInner = /* @__PURE__ */ new WeakMap();
+    this.blocks = /* @__PURE__ */ new WeakMap();
+    this.pending = /* @__PURE__ */ new Map();
+    this.pendingObserver = null;
   }
   handle(el, ctx) {
+    if (!el.isConnected) {
+      this.defer(el, ctx);
+      return;
+    }
     const root = findPreviewRoot(el);
     if (!root) return;
+    const child = new import_obsidian.MarkdownRenderChild(root);
+    ctx.addChild(child);
     let state = this.roots.get(root);
     if (!state) {
-      const child = new import_obsidian.MarkdownRenderChild(root);
-      ctx.addChild(child);
-      const newState = { child, armed: false, signature: "", debounce: null };
-      this.roots.set(root, newState);
-      child.register(() => {
-        newState.armed = true;
-        const observer = new MutationObserver(() => this.scheduleRefresh(root, newState));
-        observer.observe(root, { childList: true, subtree: true, characterData: true });
-        return () => {
-          newState.armed = false;
-          observer.disconnect();
-        };
-      });
-      state = newState;
+      state = { child, debounce: null };
+      this.roots.set(root, state);
+    } else {
+      state.child = child;
     }
-    this.refresh(root, state);
+    const rootState = state;
+    child.register(() => {
+      const observer = new MutationObserver(() => this.scheduleRefresh(root, rootState));
+      observer.observe(root, { childList: true, subtree: true, characterData: true });
+      return () => observer.disconnect();
+    });
+    this.refresh(root, rootState);
+  }
+  defer(el, ctx) {
+    if (el.isConnected) {
+      this.handle(el, ctx);
+      return;
+    }
+    if (this.pending.has(el)) return;
+    this.pending.set(el, ctx);
+    if (!this.pendingObserver) {
+      this.pendingObserver = new MutationObserver(() => this.flushPending());
+      this.pendingObserver.observe(document.documentElement, { childList: true, subtree: true });
+    }
+    const child = new import_obsidian.MarkdownRenderChild(el);
+    ctx.addChild(child);
+    child.register(() => {
+      return () => {
+        var _a;
+        this.pending.delete(el);
+        if (this.pending.size === 0) {
+          (_a = this.pendingObserver) == null ? void 0 : _a.disconnect();
+          this.pendingObserver = null;
+        }
+      };
+    });
+  }
+  flushPending() {
+    var _a;
+    for (const [el, ctx] of [...this.pending]) {
+      if (el.isConnected) {
+        this.pending.delete(el);
+        this.handle(el, ctx);
+      }
+    }
+    if (this.pending.size === 0) {
+      (_a = this.pendingObserver) == null ? void 0 : _a.disconnect();
+      this.pendingObserver = null;
+    }
   }
   scheduleRefresh(root, state) {
     if (state.debounce !== null) return;
     state.debounce = window.setTimeout(() => {
       state.debounce = null;
-      if (state.armed) this.refresh(root, state);
+      if (root.isConnected) this.refresh(root, state);
     }, 200);
   }
   refresh(root, state) {
     const events = this.collectEvents(root);
     const signature = events.map((event) => `${event.tlIndex}:${event.date.iso}:${event.title}`).join("|");
-    if (signature !== state.signature) {
-      state.signature = signature;
-      for (const widget of [...root.querySelectorAll("[data-tl-widget]")]) {
-        if (widget.getAttribute("data-tl-signature") !== signature) {
-          this.replaceWidget(widget, root, events, signature, state);
-        }
+    const blocks = this.findBlocks(root);
+    for (const widget of [...root.querySelectorAll("[data-tl-widget]")]) {
+      const next = widget.nextElementSibling;
+      const block = next ? this.blocks.get(next) : void 0;
+      if (!block) {
+        widget.remove();
+        continue;
+      }
+      if (widget.getAttribute("data-tl-signature") !== signature || this.widgetInner.get(widget) !== block.inner) {
+        this.replaceWidget(widget, root, events, signature, state, block.inner);
       }
     }
-    for (const block of this.findUnrenderedBlocks(root)) {
+    for (const block of blocks) {
       this.insertWidget(block, root, events, signature, state);
     }
   }
@@ -342,16 +388,23 @@ var TimelinePostProcessor = class {
       }
     }
   }
-  findUnrenderedBlocks(root) {
+  findBlocks(root) {
     var _a, _b;
-    const blocks = [];
+    const found = [];
     for (const p of [...root.querySelectorAll("p")]) {
+      const known = this.blocks.get(p);
+      if (known) {
+        found.push(known);
+        continue;
+      }
       if (p.hasAttribute("data-tl-block")) continue;
       const text = elementText(p);
       const single = (_a = SINGLE_BLOCK_RE.exec(text)) != null ? _a : SINGLE_EMPTY_RE.exec(text);
       if (single) {
+        const block2 = { anchor: p, parts: [p], inner: (_b = single[1]) != null ? _b : "" };
         p.setAttribute("data-tl-block", "");
-        blocks.push({ anchor: p, parts: [p], inner: (_b = single[1]) != null ? _b : "" });
+        this.blocks.set(p, block2);
+        found.push(block2);
         continue;
       }
       if (text.trim() !== OPEN_TEXT) continue;
@@ -369,9 +422,11 @@ var TimelinePostProcessor = class {
       if (!closed) continue;
       for (const part of parts) part.setAttribute("data-tl-block", "");
       const inner = parts.slice(1, -1).map((part) => elementText(part)).join("\n").trim();
-      blocks.push({ anchor: p, parts, inner });
+      const block = { anchor: p, parts, inner };
+      this.blocks.set(p, block);
+      found.push(block);
     }
-    return blocks;
+    return found;
   }
   parseBlockData(inner) {
     if (!inner.trim()) return {};
@@ -404,9 +459,7 @@ var TimelinePostProcessor = class {
     state.child.addChild(child);
     child.register(() => attachTimelineInteractions(widget, child));
   }
-  replaceWidget(widget, root, events, signature, state) {
-    var _a;
-    const inner = (_a = this.widgetInner.get(widget)) != null ? _a : "";
+  replaceWidget(widget, root, events, signature, state, inner) {
     let next;
     try {
       next = this.buildWidget(events, inner);
@@ -417,14 +470,21 @@ var TimelinePostProcessor = class {
     widget.remove();
   }
   insertWidget(block, root, events, signature, state) {
-    let widget;
-    try {
-      widget = this.buildWidget(events, block.inner);
-    } catch (err) {
-      widget = this.buildError(err instanceof Error ? err.message : String(err));
+    const prev = block.anchor.previousElementSibling;
+    if (prev && prev.hasAttribute("data-tl-widget")) {
+      if (prev.getAttribute("data-tl-signature") !== signature || this.widgetInner.get(prev) !== block.inner) {
+        this.replaceWidget(prev, root, events, signature, state, block.inner);
+      }
+    } else {
+      let widget;
+      try {
+        widget = this.buildWidget(events, block.inner);
+      } catch (err) {
+        widget = this.buildError(err instanceof Error ? err.message : String(err));
+      }
+      this.mountWidget(block.anchor, widget, block.inner, signature, state);
     }
-    this.mountWidget(block.anchor, widget, block.inner, signature, state);
-    for (const part of block.parts) part.remove();
+    for (const part of block.parts) part.hidden = true;
   }
 };
 

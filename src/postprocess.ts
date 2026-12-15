@@ -21,8 +21,6 @@ interface TimelineBlock {
 
 interface RootState {
   child: MarkdownRenderChild
-  armed: boolean
-  signature: string
   debounce: number | null
 }
 
@@ -31,50 +29,96 @@ const elementText = (el: HTMLElement): string => (el.innerText || el.textContent
 export class TimelinePostProcessor {
   private roots = new WeakMap<HTMLElement, RootState>()
   private widgetInner = new WeakMap<HTMLElement, string>()
+  private blocks = new WeakMap<HTMLElement, TimelineBlock>()
+  private pending = new Map<HTMLElement, MarkdownPostProcessorContext>()
+  private pendingObserver: MutationObserver | null = null
 
   handle(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
+    if (!el.isConnected) {
+      this.defer(el, ctx)
+      return
+    }
     const root = findPreviewRoot(el)
     if (!root) return
+    const child = new MarkdownRenderChild(root)
+    ctx.addChild(child)
     let state = this.roots.get(root)
     if (!state) {
-      const child = new MarkdownRenderChild(root)
-      ctx.addChild(child)
-      const newState: RootState = { child, armed: false, signature: '', debounce: null }
-      this.roots.set(root, newState)
-      child.register(() => {
-        newState.armed = true
-        const observer = new MutationObserver(() => this.scheduleRefresh(root, newState))
-        observer.observe(root, { childList: true, subtree: true, characterData: true })
-        return () => {
-          newState.armed = false
-          observer.disconnect()
-        }
-      })
-      state = newState
+      state = { child, debounce: null }
+      this.roots.set(root, state)
+    } else {
+      state.child = child
     }
-    this.refresh(root, state)
+    const rootState: RootState = state
+    child.register(() => {
+      const observer = new MutationObserver(() => this.scheduleRefresh(root, rootState))
+      observer.observe(root, { childList: true, subtree: true, characterData: true })
+      return () => observer.disconnect()
+    })
+    this.refresh(root, rootState)
+  }
+
+  private defer(el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
+    if (el.isConnected) {
+      this.handle(el, ctx)
+      return
+    }
+    if (this.pending.has(el)) return
+    this.pending.set(el, ctx)
+    if (!this.pendingObserver) {
+      this.pendingObserver = new MutationObserver(() => this.flushPending())
+      this.pendingObserver.observe(document.documentElement, { childList: true, subtree: true })
+    }
+    const child = new MarkdownRenderChild(el)
+    ctx.addChild(child)
+    child.register(() => {
+      return () => {
+        this.pending.delete(el)
+        if (this.pending.size === 0) {
+          this.pendingObserver?.disconnect()
+          this.pendingObserver = null
+        }
+      }
+    })
+  }
+
+  private flushPending(): void {
+    for (const [el, ctx] of [...this.pending]) {
+      if (el.isConnected) {
+        this.pending.delete(el)
+        this.handle(el, ctx)
+      }
+    }
+    if (this.pending.size === 0) {
+      this.pendingObserver?.disconnect()
+      this.pendingObserver = null
+    }
   }
 
   private scheduleRefresh(root: HTMLElement, state: RootState): void {
     if (state.debounce !== null) return
     state.debounce = window.setTimeout(() => {
       state.debounce = null
-      if (state.armed) this.refresh(root, state)
+      if (root.isConnected) this.refresh(root, state)
     }, 200)
   }
 
   private refresh(root: HTMLElement, state: RootState): void {
     const events = this.collectEvents(root)
     const signature = events.map((event) => `${event.tlIndex}:${event.date.iso}:${event.title}`).join('|')
-    if (signature !== state.signature) {
-      state.signature = signature
-      for (const widget of [...root.querySelectorAll<HTMLElement>('[data-tl-widget]')]) {
-        if (widget.getAttribute('data-tl-signature') !== signature) {
-          this.replaceWidget(widget, root, events, signature, state)
-        }
+    const blocks = this.findBlocks(root)
+    for (const widget of [...root.querySelectorAll<HTMLElement>('[data-tl-widget]')]) {
+      const next = widget.nextElementSibling as HTMLElement | null
+      const block = next ? this.blocks.get(next) : undefined
+      if (!block) {
+        widget.remove()
+        continue
+      }
+      if (widget.getAttribute('data-tl-signature') !== signature || this.widgetInner.get(widget) !== block.inner) {
+        this.replaceWidget(widget, root, events, signature, state, block.inner)
       }
     }
-    for (const block of this.findUnrenderedBlocks(root)) {
+    for (const block of blocks) {
       this.insertWidget(block, root, events, signature, state)
     }
   }
@@ -132,15 +176,22 @@ export class TimelinePostProcessor {
     }
   }
 
-  private findUnrenderedBlocks(root: HTMLElement): TimelineBlock[] {
-    const blocks: TimelineBlock[] = []
+  private findBlocks(root: HTMLElement): TimelineBlock[] {
+    const found: TimelineBlock[] = []
     for (const p of [...root.querySelectorAll<HTMLElement>('p')]) {
+      const known = this.blocks.get(p)
+      if (known) {
+        found.push(known)
+        continue
+      }
       if (p.hasAttribute('data-tl-block')) continue
       const text = elementText(p)
       const single = SINGLE_BLOCK_RE.exec(text) ?? SINGLE_EMPTY_RE.exec(text)
       if (single) {
+        const block: TimelineBlock = { anchor: p, parts: [p], inner: single[1] ?? '' }
         p.setAttribute('data-tl-block', '')
-        blocks.push({ anchor: p, parts: [p], inner: single[1] ?? '' })
+        this.blocks.set(p, block)
+        found.push(block)
         continue
       }
       if (text.trim() !== OPEN_TEXT) continue
@@ -158,9 +209,11 @@ export class TimelinePostProcessor {
       if (!closed) continue
       for (const part of parts) part.setAttribute('data-tl-block', '')
       const inner = parts.slice(1, -1).map((part) => elementText(part)).join('\n').trim()
-      blocks.push({ anchor: p, parts, inner })
+      const block: TimelineBlock = { anchor: p, parts, inner }
+      this.blocks.set(p, block)
+      found.push(block)
     }
-    return blocks
+    return found
   }
 
   private parseBlockData(inner: string): Record<string, unknown> {
@@ -197,8 +250,7 @@ export class TimelinePostProcessor {
     child.register(() => attachTimelineInteractions(widget, child))
   }
 
-  private replaceWidget(widget: HTMLElement, root: HTMLElement, events: TimelineEvent[], signature: string, state: RootState): void {
-    const inner = this.widgetInner.get(widget) ?? ''
+  private replaceWidget(widget: HTMLElement, root: HTMLElement, events: TimelineEvent[], signature: string, state: RootState, inner: string): void {
     let next: HTMLElement
     try {
       next = this.buildWidget(events, inner)
@@ -210,13 +262,20 @@ export class TimelinePostProcessor {
   }
 
   private insertWidget(block: TimelineBlock, root: HTMLElement, events: TimelineEvent[], signature: string, state: RootState): void {
-    let widget: HTMLElement
-    try {
-      widget = this.buildWidget(events, block.inner)
-    } catch (err) {
-      widget = this.buildError(err instanceof Error ? err.message : String(err))
+    const prev = block.anchor.previousElementSibling as HTMLElement | null
+    if (prev && prev.hasAttribute('data-tl-widget')) {
+      if (prev.getAttribute('data-tl-signature') !== signature || this.widgetInner.get(prev) !== block.inner) {
+        this.replaceWidget(prev, root, events, signature, state, block.inner)
+      }
+    } else {
+      let widget: HTMLElement
+      try {
+        widget = this.buildWidget(events, block.inner)
+      } catch (err) {
+        widget = this.buildError(err instanceof Error ? err.message : String(err))
+      }
+      this.mountWidget(block.anchor, widget, block.inner, signature, state)
     }
-    this.mountWidget(block.anchor, widget, block.inner, signature, state)
-    for (const part of block.parts) part.remove()
+    for (const part of block.parts) part.hidden = true
   }
 }
