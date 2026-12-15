@@ -11,5 +11,5 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "esbuild.config.mjs"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "esbuild.config.mjs"]
 }

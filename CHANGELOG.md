@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Auto-version and release from CHANGELOG on every push
+
 ### Fixed
 
 - Attach plugin files to releases so BRAT installs work

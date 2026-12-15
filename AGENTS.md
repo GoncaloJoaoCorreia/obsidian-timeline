@@ -7,8 +7,8 @@
 - Commands: `npm run dev` (watch build), `npm run build` (production `main.js`), `npm test`, `npm run typecheck`.
 - CI (`.github/workflows/ci.yml`) runs install, test, typecheck and build on push/PR to `main`.
 - Tests: `test/parity.test.ts` compares `src/core.ts` + `src/render.ts` output against golden files in `test/expected/`, which are generated from the blog-about `marked` extension (the reference implementation). Regenerate goldens only deliberately; never automatically.
-- Releases are automated: `.github/workflows/release.yml` runs on every push to `main`, validates version bookkeeping, and creates a git tag plus a GitHub release with `main.js`, `styles.css` and `manifest.json` attached as assets (BRAT installs plugins from release assets, not from raw branch files). Never create tags or releases manually.
-- Version bumps go in `manifest.json` + `versions.json` + `CHANGELOG.md` together (SemVer, Keep a Changelog). CI fails if `versions.json` or `CHANGELOG.md` lack the manifest version.
+- Releases are automated: `.github/workflows/release.yml` runs on every push to `main`. It derives the next version from the `[Unreleased]` section of `CHANGELOG.md` (BREAKING CHANGE → major, `### Added` → minor, otherwise patch) via `scripts/bump-release.ts`, commits the bump (`manifest.json` + `versions.json` + `package.json` + `CHANGELOG.md` together) back to `main` with `[skip ci]`, and creates a git tag plus a GitHub release with `main.js`, `styles.css` and `manifest.json` attached as assets (BRAT installs plugins from release assets, not from raw branch files). Never create tags or releases manually.
+- To cut a release, add entries under `[Unreleased]` in `CHANGELOG.md` and push to `main`; the workflow does the version bump. CI fails if `versions.json` or `CHANGELOG.md` lack the manifest version.
 - BRAT is the distribution channel (see README); the release workflow attaches the committed `main.js`, `styles.css` and `manifest.json` as release assets — commit `main.js` with every change that affects it.
 
 ## Conventions

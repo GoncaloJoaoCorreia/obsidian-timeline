@@ -55,8 +55,4 @@ Note: `main.js` is committed (not gitignored) because the release workflow attac
 
 ## Releasing
 
-Releases are automated: pushing to `main` runs `.github/workflows/release.yml`, which reads the version from `manifest.json` and creates a git tag plus a GitHub release with `main.js`, `styles.css` and `manifest.json` attached as assets (current BRAT versions install beta plugins from release assets). To release:
-
-1. Bump `version` in `manifest.json` (SemVer).
-2. Add the version to `versions.json` and a `CHANGELOG.md` section.
-3. Commit and push to `main`. Never create tags or releases manually.
+Releases are fully automated: every push to `main` runs `.github/workflows/release.yml`, which reads the `[Unreleased]` section of `CHANGELOG.md` and determines the next SemVer version (`BREAKING CHANGE` → major, `### Added` → minor, otherwise patch). The workflow commits the version bump (`manifest.json`, `versions.json`, `package.json`, `CHANGELOG.md`) back to `main`, creates a git tag and a GitHub release with the changelog section as notes, and attaches `main.js`, `styles.css` and `manifest.json` as assets (current BRAT versions install beta plugins from release assets). To release, add entries under `[Unreleased]` in `CHANGELOG.md` and push to `main`. Never create tags or releases manually.
