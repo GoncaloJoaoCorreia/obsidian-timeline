@@ -2,14 +2,14 @@
 
 ## Repo
 
-- TypeScript Obsidian plugin (`obsidian-timeline`), bundled with esbuild to `main.js` (CJS, gitignored).
+- TypeScript Obsidian plugin (`obsidian-timeline`), bundled with esbuild to `main.js` (CJS). `main.js` is committed and must stay fresh: CI fails if the committed build differs from a fresh `npm run build`.
 - Package manager: npm (lockfile committed). Node 22+; tests run on TypeScript sources directly via `node --test` type stripping.
 - Commands: `npm run dev` (watch build), `npm run build` (production `main.js`), `npm test`, `npm run typecheck`.
 - CI (`.github/workflows/ci.yml`) runs install, test, typecheck and build on push/PR to `main`.
 - Tests: `test/parity.test.ts` compares `src/core.ts` + `src/render.ts` output against golden files in `test/expected/`, which are generated from the blog-about `marked` extension (the reference implementation). Regenerate goldens only deliberately; never automatically.
 - Releases are automated: `.github/workflows/release.yml` runs on every push to `main`, validates version bookkeeping, and creates a git tag plus an empty GitHub release (no assets) from the version in `manifest.json`. Never create tags or releases manually, and never attach build artifacts to releases.
 - Version bumps go in `manifest.json` + `versions.json` + `CHANGELOG.md` together (SemVer, Keep a Changelog). CI fails if `versions.json` or `CHANGELOG.md` lack the manifest version.
-- BRAT is the distribution channel (see README); `main.js`, `styles.css` and `manifest.json` are served raw from `main`.
+- BRAT is the distribution channel (see README); releases carry no assets, so `main.js`, `styles.css` and `manifest.json` are served raw from `main` — commit `main.js` with every change that affects it.
 
 ## Conventions
 
